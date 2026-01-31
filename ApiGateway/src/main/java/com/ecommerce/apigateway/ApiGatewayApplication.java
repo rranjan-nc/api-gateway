@@ -15,11 +15,14 @@ public class ApiGatewayApplication {
 
 	@Bean
 	public RouteLocator myRoutes(RouteLocatorBuilder builder){
-		return builder.routes().
-				route(
-						p -> p.path("/products")
-								.uri("lb://product-catalog"))
-				.route(p -> p.path("/orders").uri("lb://order-service")).build();
+		return builder.routes()
+						.route(
+								p -> p.path("/products")
+										.uri("lb://product-catalog"))
+						.route(
+								p -> p.path("/orders")
+										.uri("lb://order-service"))
+				.build();
 	}
 
 }
